@@ -1,0 +1,484 @@
+/* =========================================================
+   今天吃什么？ —— 全局样式
+   主色：奶油白 + 橙色
+   ========================================================= */
+
+:root {
+  --cream: #FFF8F0;
+  --cream-deep: #FFEFDD;
+  --orange: #FF8C42;
+  --orange-dark: #E86A1F;
+  --orange-soft: #FFE3CC;
+  --text: #5A4A3F;
+  --text-light: #8A7A6D;
+  --card-bg: #FFFFFF;
+  --shadow: 0 4px 14px rgba(255, 140, 66, 0.15);
+  --shadow-hover: 0 8px 22px rgba(255, 140, 66, 0.28);
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  padding-bottom: 40px;
+}
+
+/* ---------- 顶部标题 ---------- */
+.site-header {
+  text-align: center;
+  padding: 36px 16px 16px;
+}
+
+.site-title {
+  font-size: 2rem;
+  color: var(--orange-dark);
+  letter-spacing: 2px;
+}
+
+.site-subtitle {
+  margin-top: 8px;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+/* ---------- 导航切换 ---------- */
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: 2px solid var(--orange-soft);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 1rem;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.tab-btn:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 主内容 & 页面切换 ---------- */
+.main-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 面板 ---------- */
+.panel {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(4px);
+}
+
+.panel-title {
+  font-size: 1.15rem;
+  color: var(--orange-dark);
+  margin-bottom: 6px;
+}
+
+.panel-desc {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+/* ---------- 卡片网格 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--orange-soft);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  user-select: none;
+  position: relative;
+}
+
+.card .card-emoji {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.card .card-label {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* 选中态 */
+.card.selected {
+  border-color: var(--orange);
+  background: linear-gradient(135deg, #FFF3E6, var(--orange-soft));
+  box-shadow: var(--shadow-hover);
+}
+
+.card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  color: var(--orange-dark);
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* ---------- 操作按钮 ---------- */
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary:disabled {
+  background: #d9d0c8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--orange-soft);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+/* ---------- 盲盒模式选择 ---------- */
+.mode-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 26px;
+  border-radius: 12px;
+  border: 2px solid var(--orange-soft);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.mode-btn:hover {
+  border-color: var(--orange);
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow);
+}
+
+.pick-counter {
+  color: var(--orange-dark);
+  font-weight: bold;
+}
+
+/* ---------- 结果区域 ---------- */
+.result-area {
+  margin-top: 24px;
+  min-height: 80px;
+}
+
+.empty-hint {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-light);
+}
+
+.empty-emoji {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- 菜谱卡片 ---------- */
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recipe-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--orange);
+  animation: slideIn 0.4s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.recipe-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.recipe-name {
+  font-size: 1.25rem;
+  color: var(--orange-dark);
+}
+
+.recipe-time {
+  font-size: 0.85rem;
+  background: var(--orange-soft);
+  color: var(--orange-dark);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.match-bar {
+  height: 8px;
+  background: #f0e8e0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.match-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.recipe-section {
+  margin-bottom: 12px;
+}
+
+.recipe-section h4 {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 0.82rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFF3E6;
+  color: var(--text);
+}
+
+.tag.missing {
+  background: #F0F0F0;
+  color: #B0A8A0;
+  text-decoration: line-through;
+}
+
+.steps-list {
+  padding-left: 20px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.steps-list li {
+  margin-bottom: 6px;
+}
+
+/* ---------- 盲盒结果 ---------- */
+.draw-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.draw-card {
+  background: var(--card-bg);
+  border: 2px solid var(--orange-soft);
+  border-radius: 14px;
+  padding: 14px 6px;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+
+.draw-card .card-emoji {
+  font-size: 1.5rem;
+  display: block;
+}
+
+/* 滚动闪烁中的高亮 */
+.draw-card.flashing {
+  background: var(--orange-soft);
+  border-color: var(--orange);
+  transform: scale(1.06);
+}
+
+/* 中奖卡片 */
+.draw-card.winner {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+  border-color: transparent;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.3), var(--shadow-hover);
+  animation: pop 0.5s ease;
+}
+
+.draw-card.winner .card-label {
+  color: #fff;
+  font-weight: bold;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1.12); }
+  50%  { transform: scale(1.22); }
+  100% { transform: scale(1.12); }
+}
+
+/* 其他未中奖卡片变暗 */
+.draw-card.dimmed {
+  opacity: 0.45;
+}
+
+.lucky-banner {
+  text-align: center;
+  font-size: 1.35rem;
+  color: var(--orange-dark);
+  font-weight: bold;
+  padding: 16px;
+  background: linear-gradient(135deg, #FFF3E6, var(--orange-soft));
+  border-radius: var(--radius);
+  animation: fadeIn 0.5s ease;
+}
+
+/* ---------- 轻提示 toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(90, 74, 63, 0.92);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.82rem;
+  padding: 32px 16px 0;
+}
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 600px) {
+  .site-title { font-size: 1.6rem; }
+  .panel { padding: 18px; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .card .card-emoji { font-size: 1.3rem; }
+  .card .card-label { font-size: 0.82rem; }
+  .recipe-head { flex-direction: column; align-items: flex-start; }
+}

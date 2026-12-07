@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今天吃什么？</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="site-header">
+    <h1 class="site-title">今天吃什么？</h1>
+    <p class="site-subtitle">选择美味，让吃饭不再纠结。</p>
+  </header>
+
+  <!-- ===== 导航切换按钮 ===== -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="recipe">🍳 食材推荐</button>
+    <button class="tab-btn" data-tab="lucky">🎁 美食盲盒</button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ================= 功能一：食材推荐 ================= -->
+    <section id="page-recipe" class="page active">
+      <div class="panel">
+        <h2 class="panel-title">第一步：选择你想吃的食材</h2>
+        <p class="panel-desc">可多选，点一下选中，再点一下取消。</p>
+        <!-- 食材卡片由 JS 渲染 -->
+        <div id="ingredient-grid" class="card-grid"></div>
+
+        <div class="action-row">
+          <button id="btn-generate" class="btn btn-primary">🍽 生成菜谱</button>
+          <button id="btn-clear-recipe" class="btn btn-ghost">清空选择</button>
+        </div>
+
+        <!-- 结果区域 -->
+        <div id="recipe-result" class="result-area">
+          <div class="empty-hint">
+            <span class="empty-emoji">🥢</span>
+            <p>选好食材后，点击「生成菜谱」看看吧～</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 功能二：美食盲盒 ================= -->
+    <section id="page-lucky" class="page">
+      <div class="panel">
+        <h2 class="panel-title">第一步：选择抽取数量</h2>
+        <div class="mode-row">
+          <button class="mode-btn active" data-count="6">抽 6 种</button>
+          <button class="mode-btn" data-count="8">抽 8 种</button>
+        </div>
+
+        <h2 class="panel-title" style="margin-top:24px;">第二步：选出对应数量的美食</h2>
+        <p class="panel-desc">
+          已选 <span id="pick-counter" class="pick-counter">0 / 6</span>
+        </p>
+
+        <!-- 美食卡片由 JS 渲染 -->
+        <div id="food-grid" class="card-grid"></div>
+
+        <div class="action-row">
+          <button id="btn-draw" class="btn btn-primary" disabled>🎲 开始抽取</button>
+          <button id="btn-reselect" class="btn btn-ghost">重新选择</button>
+        </div>
+
+        <!-- 抽取结果区域 -->
+        <div id="lucky-result" class="result-area">
+          <div class="empty-hint">
+            <span class="empty-emoji">🎰</span>
+            <p>选够数量后，点击「开始抽取」开启你的美食盲盒！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 轻提示 toast ===== -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="site-footer">
+    © 2026 《人工智能基础与应用》课程作品 · 今天吃什么？
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
